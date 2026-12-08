@@ -18,9 +18,9 @@ Feature: Customer login and logout
     Then I should see the login error "The username and password could not be verified."
 
     Examples:
-      | username        | password   |
-      | unknown_user_qa | WrongPass1 |
-      | not_a_customer  | 123456     |
+      | username                | password   |
+      | unknown_user_{random}   | WrongPass1 |
+      | not_a_customer_{random} | 123456     |
 
   @regression
   Scenario: Log out returns to the login page
