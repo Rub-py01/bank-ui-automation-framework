@@ -31,7 +31,9 @@ public class LoginSteps {
 
     @When("I log in with username {string} and password {string}")
     public void iLogInWithUsernameAndPassword(String username, String password) {
-        loginPage.submitCredentials(username, password);
+        // Public demo site: fixed usernames can be taken by other people, so {random} makes each one unique.
+        String unique = username.replace("{random}", java.util.UUID.randomUUID().toString().substring(0, 8));
+        loginPage.submitCredentials(unique, password);
     }
 
     @When("I log out")
